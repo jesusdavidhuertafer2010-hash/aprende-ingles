@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aprende Inglés Fácil</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #111827;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    nav button:hover {
+      background: #374151;
+      color: white;
+    }
+
+    section {
+      display: none;
+      padding: 30px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 10px auto;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #111827;
+    }
+
+    .word {
+      font-size: 20px;
+      margin: 8px 0;
+    }
+
+    .quiz button {
+      display: block;
+      margin: 8px 0;
+      width: 100%;
+    }
+
+    #resultado {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 5px solid #111827;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📘 Aprende Inglés Fácil</h1>
+  <p>Vocabulario, frases, juegos y práctica</p>
+</header>
+
+<nav>
+  <button onclick="show('inicio')">Inicio</button>
+  <button onclick="show('vocabulario')">Vocabulario</button>
+  <button onclick="show('frases')">Frases</button>
+  <button onclick="show('quiz')">Quiz</button>
+</nav>
+
+<section id="inicio" class="active">
+  <div class="card">
+    <h2>Bienvenido</h2>
+    <p>
+      Esta página web te ayudará a aprender inglés paso a paso con palabras, frases y juegos rápidos de forma fácil y divertida.
+    </p>
+  </div>
+</section>
+
+<section id="vocabulario">
+  <div class="card">
+    <h2>📚 Vocabulario básico</h2>
+    <div class="word">🐶 Dog = Perro</div>
+    <div class="word">🐱 Cat = Gato</div>
+    <div class="word">📖 Book = Libro</div>
+    <div class="word">🚗 Car = Auto</div>
+    <div class="word">🏫 School = Escuela</div>
+  </div>
+</section>
+
+<section id="frases">
+  <div class="card">
+    <h2>🗣️ Frases útiles</h2>
+    <p><strong>Hello, how are you?</strong> = Hola, ¿cómo estás?</p>
+    <p><strong>My name is…</strong> = Mi nombre es…</p>
+    <p><strong>Where is the bathroom?</strong> = ¿Dónde está el baño?</p>
+    <p><strong>I like to learn English</strong> = Me gusta aprender inglés</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="card quiz">
+    <h2>🎯 Mini Quiz</h2>
+    <p>¿Qué significa <b>Dog</b>?</p>
+
+    <button onclick="correcto()">Perro</button>
+    <button onclick="incorrecto()">Gato</button>
+    <button onclick="incorrecto()">Pájaro</button>
+
+    <p id="resultado"></p>
+  </div>
+</section>
+
+<footer>
+  <h3>Autores</h3>
+  <p>JESUS HUERTA FERNANDEZ</p>
+  <p>EDSON HUALLANCA TAZA</p>
+</footer>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('section').forEach(sec => 
+      sec.classList.remove('active')
+    );
+    document.getElementById(id).classList.add('active');
+  }
+
+  function correcto() {
+    document.getElementById('resultado').innerText = '✅ Correcto! Dog = Perro';
+  }
+
+  function incorrecto() {
+    document.getElementById('resultado').innerText = '❌ Intenta de nuevo';
+  }
+</script>
+
+</body>
+</html>
